@@ -70,6 +70,96 @@ a {
   padding: 0.25rem 0;
 }
 
+.home-header {
+  border-top: 3px solid #263a50;
+  padding-top: 0.75rem;
+}
+
+.home-heading, .home-utilities {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.home-heading {
+  justify-content: space-between;
+}
+
+.home-heading h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.home-header p {
+  margin: 0.5rem 0;
+  line-height: 1.55;
+}
+
+.home-shortcuts {
+  gap: 0.25rem 1.4rem;
+  padding: 0.25rem 0 0.5rem;
+  font-size: clamp(1.1rem, 3vw, 1.3rem);
+  font-weight: bold;
+}
+
+.home-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.research-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.8rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.research-themes li {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #c0c7ce;
+  padding-top: 0.65rem;
+}
+
+.research-themes h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.research-themes p, .next-talk p {
+  margin: 0.4rem 0;
+  line-height: 1.5;
+}
+
+.theme-links, .edition-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.research-themes .theme-links {
+  margin-top: auto;
+}
+
+.home-contents summary, .report-details summary {
+  cursor: pointer;
+}
+
+.next-talk {
+  border-left: 3px solid #355b84;
+  padding: 0.3rem 1rem;
+  background: #fff;
+}
+
+.next-talk h4 {
+  margin: 0.5rem 0;
+  font-size: 1.15rem;
+}
+
 [id] {
   scroll-margin-top: 1rem;
 }
@@ -133,6 +223,26 @@ a {
 .report-details {
   padding: 0 1.25rem 1.25rem;
   border-top: 1px solid #ddd;
+}
+
+.report-heading {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 1.35rem;
+  text-wrap: balance;
+}
+
+.report-heading span[lang="ja"] {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
+}
+
+.edition-links {
+  margin: 0.65rem 0 1rem;
+  padding: 0;
+  list-style: none;
+  font-weight: bold;
 }
 
 .report-meta {

@@ -29,7 +29,7 @@ async function copyText(elementId, button) {
     status.setAttribute('role', 'status');
     button.parentElement.appendChild(status);
   }
-  const japanese = document.documentElement.lang === 'ja';
+  const japanese = button.closest('[lang]')?.lang === 'ja';
   try {
     if (!element || !navigator.clipboard) throw new Error('Clipboard unavailable');
     await navigator.clipboard.writeText(element.textContent.trim());

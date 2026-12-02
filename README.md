@@ -46,6 +46,8 @@ python3 -m http.server 8000
 2. `papers.html` の論文一覧
 3. `papersindetails.html` の詳細説明
 
+日英の改訂稿を配布する『Gromov–Hausdorff空間の位相』のPDF・版の日付・引用情報は、`ai-research-reports.html#topology-gromov-hausdorff-space` にまとめています。論文一覧と講演予定からはこの項目へリンクします。日付付きの更新告知からは該当する版の見出しへリンクします。
+
 講演は `talks.html` の「国際講演」または「国内講演」に追加します。
 
 ## 画像を追加・交換する
