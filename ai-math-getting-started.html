@@ -9,6 +9,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="yoshitostyle.css?v=20260914">
+  <link rel="stylesheet" href="codex-setup/guide.css">
+  <script src="codex-setup/guide.js" defer></script>
 </head>
 <body>
   <nav class="site-nav" aria-label="サイト内ナビゲーション">
@@ -98,6 +100,189 @@
       <p>LaTeXの仕組みについても，数学者が細かいところまで把握する必要がなくなった．pdfLaTeXとかLuaLaTeXとかXeTeXとか，ちょっとよく分からなくても，AIが状況に応じてよしなに対応してくれるので，気にしなくてよくなった．BibTeXやBiberの設定も，AIに聞けば説明してもらえるし，設定も任せられる．スライドも作ってくれる．</p>
       <p>私が公開しているKichoは，LaTeXの論文原稿を管理するコマンドラインツールである．PDFを作ったり，原稿の版を保存したり，arXivに投稿するためのソース一式をまとめたりできる．使い方は<a href="https://github.com/yoshito-ishiki-math/kicho">KichoのGitHubリポジトリ</a>にある．</p>
       <p>ホームページも作ってくれる．</p>
+    </section>
+
+    <section id="codex-setup" aria-labelledby="codex-setup-heading">
+      <hr class="headhr">
+      <h2 id="codex-setup-heading">Codexで<wbr>研究用<wbr>フォルダに<wbr>ハーネス<wbr>と<wbr>スキルを<wbr>導入する</h2>
+      <p>昨日どこで証明が行き詰まったかを，新しいチャットで一から説明するのは面倒だ．研究の経過を記録し，次のチャットに引き継ぐ仕組みが<strong>ハーネス</strong>だ．論文の執筆や推敲など，繰り返し頼む作業の手順と資料をまとめたものが<strong>スキル</strong>だ．</p>
+      <p>ここでは<a href="research-tools.html">私が公開しているハーネスとスキル</a>の導入をCodexに頼んでみよう．以下は<time datetime="2026-12-17">2026年12月17日</time>のMacでの操作例である．</p>
+      <figure class="tree">
+        <img src="codex-setup/images/icon.webp" alt="" width="72" height="64" decoding="async">
+        <figcaption>導入後のフォルダの一部
+          <pre>codexに渡すフォルダ
+├── AGENTS.md
+└── .agents/skills/</pre>
+        </figcaption>
+      </figure>
+
+      <nav class="page-toc" aria-label="Codexでの導入手順">
+        <a href="#codex-project">1. プロジェクトの作成</a>
+        <a href="#codex-folder">2. フォルダの追加</a>
+        <a href="#codex-request">3. 導入の依頼文</a>
+        <a href="#codex-check">4. 導入後の確認</a>
+      </nav>
+
+      <section id="codex-project" aria-labelledby="codex-project-title">
+        <h3 id="codex-project-title">1. プロジェクトを作る</h3>
+        <p>オレンジの枠が押す箇所だ．画像はクリックで拡大できる．</p>
+        <div class="action">
+          <div>
+            <h4>空のフォルダを一つ用意する</h4>
+            <p>Finderで好きな場所を開き，「ファイル」から「新規フォルダ」を選ぶ．ここでは「書類」の中に<strong>「codexに渡すフォルダ」</strong>を作った．名前は何でもよい．</p>
+          </div>
+          <a class="shot finder" href="codex-setup/images/finder.webp">
+            <img loading="lazy" src="codex-setup/images/finder.webp" width="838" height="364" alt="Finderの「書類」の中に作った空の「codexに渡すフォルダ」" decoding="async">
+          </a>
+        </div>
+        <div class="action">
+          <div>
+            <h4>左上でCodexを選ぶ</h4>
+            <p>MacのChatGPTアプリを開き，左上の「ChatGPT」をクリックして「Codex」を選ぶ．すでに「Codex」と出ていれば，そのままでよい．</p>
+            <p>「プロジェクト」の横の<strong>「＋」</strong>を押す．</p>
+          </div>
+          <div class="pair">
+            <a class="shot" href="codex-setup/images/switch.webp">
+              <img loading="lazy" src="codex-setup/images/switch.webp" width="516" height="358" alt="左上のChatGPTを開き，メニューの下段にあるCodexを選ぶ" decoding="async">
+              <i style="left:5.7%;top:64.7%;width:90%;height:33%"></i>
+            </a>
+            <span class="arrow" aria-hidden="true">→</span>
+            <a class="shot sidebar" href="codex-setup/images/project.webp">
+              <img loading="lazy" src="codex-setup/images/project.webp" width="480" height="312" alt="Codexに切り替えた後，プロジェクトの右端の＋を押す" decoding="async">
+              <i class="circle" style="left:82.4%;top:79%;width:13.5%"></i>
+            </a>
+          </div>
+        </div>
+        <div class="action" id="codex-create">
+          <div>
+            <h4>プロジェクトに名前を付ける</h4>
+            <p>ここでは<strong>「研究」</strong>と入力し，右下の「プロジェクトを作成」を押す．先ほど作ったフォルダは，次の手順で追加する．</p>
+            <p>この画面の「追加」から先にフォルダを選んだ場合は，プロジェクトを作成したら<a href="#codex-request">手順3</a>に進んでよい．</p>
+          </div>
+          <a class="shot" href="codex-setup/images/create.webp">
+            <img src="codex-setup/images/create.webp" width="1040" height="656" alt="プロジェクト名に「研究」と入力し，右下の「プロジェクトを作成」を押す" loading="lazy" decoding="async">
+            <i style="left:64.4%;top:82.4%;width:33%;height:13.3%"></i>
+          </a>
+        </div>
+      </section>
+
+      <section id="codex-folder" aria-labelledby="codex-folder-title">
+        <h3 id="codex-folder-title">2. 「研究」にフォルダを追加する</h3>
+        <div class="action">
+          <div>
+            <h4>「研究」のメニューを開く</h4>
+            <p>左側の「研究」にポインターを合わせ，「…」をクリックする．メニューの一番下にある<strong>「プロジェクトを編集」</strong>を選ぶ．</p>
+          </div>
+          <a class="shot" href="codex-setup/images/options.webp">
+            <img src="codex-setup/images/options.webp" width="1160" height="370" alt="「研究」の右の…を押し，開いたメニューで「プロジェクトを編集」を選ぶ" loading="lazy" decoding="async">
+            <i class="circle" style="left:29.8%;top:24%;width:5.3%"></i>
+            <i style="left:41%;top:77%;width:28%;height:16%"></i>
+          </a>
+        </div>
+        <div class="action">
+          <div>
+            <h4>「フォルダーを追加」を押す</h4>
+            <p>「ソースフォルダー」の欄に，すでに「研究」というフォルダが一つある．その下の<strong>「フォルダーを追加」</strong>を押す．</p>
+          </div>
+          <a class="shot" href="codex-setup/images/add.webp">
+            <img src="codex-setup/images/add.webp" width="1040" height="618" alt="プロジェクトの編集画面で，ソースフォルダー欄の「フォルダーを追加」を押す" loading="lazy" decoding="async">
+            <i style="left:4.4%;top:61.4%;width:29%;height:13.5%"></i>
+          </a>
+        </div>
+        <div class="action">
+          <div>
+            <h4>用意したフォルダを選ぶ</h4>
+            <p>最初に作った「codexに渡すフォルダ」を開く．上部にその名前が出ていれば，右下の<strong>「開く」</strong>を押す．中は空のままでよい．</p>
+          </div>
+          <a class="shot" href="codex-setup/images/open.webp">
+            <img src="codex-setup/images/open.webp" width="936" height="414" alt="フォルダ選択画面の上部に「codexに渡すフォルダ」と表示されていることを確認して「開く」を押す" loading="lazy" decoding="async">
+            <i style="left:75.5%;top:76%;width:21.6%;height:18%"></i>
+          </a>
+        </div>
+        <div class="action" id="codex-save">
+          <div>
+            <h4>追加先を確認して保存する</h4>
+            <p>「研究」の下に「codexに渡すフォルダ」が加わった．これを確認して<strong>「保存」</strong>を押す．</p>
+            <p>この例では「研究」に「プライマリ」と表示されている．今回ハーネスを入れたいのは<strong>二つ目の「codexに渡すフォルダ」</strong>だ．そこで，次の依頼でこの名前を指定する．</p>
+          </div>
+          <a class="shot" href="codex-setup/images/save.webp">
+            <img src="codex-setup/images/save.webp" width="1040" height="712" alt="プライマリの「研究」の下に「codexに渡すフォルダ」が追加された状態．右下の「保存」を押す" loading="lazy" decoding="async">
+            <i class="destination" style="left:11.5%;top:62.7%;width:25.2%"></i>
+            <i style="left:83%;top:84%;width:14.4%;height:12.4%"></i>
+          </a>
+        </div>
+      </section>
+
+      <section id="codex-request" aria-labelledby="codex-request-title">
+        <h3 id="codex-request-title">3. Codexに導入を頼む</h3>
+        <p>「研究」で新しいチャットを開く．入力欄の上に「このコンピューター」と「研究」が見える．あとは，何をどこに入れたいかを書いて，右下の矢印を押す．</p>
+        <figure class="composer">
+          <a class="shot" href="codex-setup/images/prompt.webp">
+            <img src="codex-setup/images/prompt.webp" width="1476" height="298" alt="「ここに書いてあるハーネスとスキルをcodexに渡す用のフォルダに導入して」と入力し，「AI数学の始め方」のURLを添えた例" loading="lazy" decoding="async">
+            <i class="circle" style="left:94.2%;top:69.5%;width:5.2%"></i>
+          </a>
+          <figcaption>このときは，このページのURLを添えて頼んだ．</figcaption>
+        </figure>
+        <p>下の文章をコピーして，入力欄に貼り付ければよい．フォルダに別の名前を付けた人は，「codexに渡すフォルダ」を自分の付けた名前に書き換えてほしい．</p>
+        <h4>Codexに送る依頼文</h4>
+        <div class="citation-block">
+          <button class="copy-button" type="button" data-copy="codex-install" hidden>依頼文をコピー</button>
+          <pre id="codex-install">このページの「数学研究のハーネスとスキル」のリンクをたどって，ハーネスと日英の論文用スキルを「codexに渡すフォルダ」の中だけに導入して．ハーネスの AGENTS.md はこのフォルダの直下に，スキルはこのフォルダ内の .agents/skills/ に置いて．既存のファイルや共通設定は変えず，導入先とテストの結果を教えて．
+<a href="https://yoshito-ishiki-math.github.io/ai-math-getting-started.html">https://yoshito-ishiki-math.github.io/ai-math-getting-started.html</a></pre>
+          <div class="feedback" role="status"></div>
+        </div>
+        <details>
+          <summary>配布先を直接指定して頼む場合</summary>
+          <h4>GitHubのURLを添えた依頼文</h4>
+          <div class="citation-block">
+            <button class="copy-button" type="button" data-copy="codex-direct" hidden>依頼文をコピー</button>
+            <pre id="codex-direct">このプロジェクトに追加した「codexに渡すフォルダ」の中だけに，次の数学研究用ハーネスと，英語・日本語の論文用スキルを導入して．
+
+<a href="https://github.com/yoshito-ishiki-math/math-research-harness-public">https://github.com/yoshito-ishiki-math/math-research-harness-public</a>
+<a href="https://github.com/yoshito-ishiki-math/math-paper-skills">https://github.com/yoshito-ishiki-math/math-paper-skills</a>
+<a href="https://github.com/DempaComm/japanese-math-skills">https://github.com/DempaComm/japanese-math-skills</a>
+
+ハーネスの AGENTS.md がこのフォルダの直下に来るようにして．二つのスキル集の skills に入っている各スキルは，付属資料ごと，このフォルダ内の .agents/skills/ に並べて置いて．
+
+既存のファイルは上書きせず，ほかのプロジェクトと共通の設定も変えないで．ハーネスの README に従って初期設定とテストを行い，導入先と結果を教えて．できなかった作業があれば，それも教えて．</pre>
+            <div class="feedback" role="status"></div>
+          </div>
+        </details>
+        <details>
+          <summary>依頼を送った直後の画面</summary>
+          <a class="shot" href="codex-setup/images/sent.webp">
+            <img src="codex-setup/images/sent.webp" width="1540" height="332" alt="依頼を送った直後，Codexが「思考中」と表示している" loading="lazy" decoding="async">
+          </a>
+          <p>「思考中」と出ている間は作業中だ．ファイルの取得や書き込みの許可を求められたら，取得元と書き込み先を確認しよう．</p>
+        </details>
+      </section>
+
+      <section id="codex-check" aria-labelledby="codex-check-title">
+        <h3 id="codex-check-title">4. 新しいチャットで確かめる</h3>
+        <p>Codexから結果が返ってきたら，まず導入先とテストの結果を読む．次に，<strong>「codexに渡すフォルダ」を作業フォルダにして</strong>新しいチャットを開く．例えば，次のように聞いてみよう．</p>
+        <h4>確認のための質問</h4>
+        <div class="citation-block">
+          <button class="copy-button" type="button" data-copy="codex-verify" hidden>質問をコピー</button>
+          <pre id="codex-verify">今の作業フォルダはどこ？　このフォルダの AGENTS.md を読んで，研究の続きを始めるときに何を読めばよいか教えて．このチャットで write-research-paper と write-japanese-math は使える？　それぞれの SKILL.md の場所も教えて．ファイルはまだ変更しないで．</pre>
+          <div class="feedback" role="status"></div>
+        </div>
+        <p>ハーネスの <code>AGENTS.md</code> は，Codexに研究の進め方を伝えるファイルだ．各スキルには手順を書いた <code>SKILL.md</code> がある．答えに出てきたファイルの場所を，「codexに渡すフォルダ」から見た次の例と比べてみよう．</p>
+        <dl>
+          <div><dt>研究の進め方</dt><dd><code>AGENTS.md</code></dd></div>
+          <div><dt>英語での執筆</dt><dd><code>.agents/skills/write-research-paper/SKILL.md</code></dd></div>
+          <div><dt>日本語での執筆</dt><dd><code>.agents/skills/write-japanese-math/SKILL.md</code></dd></div>
+        </dl>
+        <p>スキルが見つからないときは，開いたフォルダを確かめよう．Codexが<a href="https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills">スキルを探す場所</a>は，作業を始めたフォルダによって変わる．「研究」の方を開いていたら，<a href="#codex-create">プロジェクト作成画面</a>の「追加」で「codexに渡すフォルダ」を選び，このフォルダだけのプロジェクトを作ってもよい．</p>
+        <h4>試しに一問</h4>
+        <p>あとは自分の好きな問題を与えればよい．例えば，次のように頼むと，研究の記録と原稿の執筆を一度に試せる．</p>
+        <blockquote>距離空間の有界な点列は，必ず収束する部分列をもつだろうか．反例があれば，それをどう思い付くかを研究メモに残して，<code>write-japanese-math</code> を使って反例の説明を日本語で書いて．</blockquote>
+      </section>
+
+      <dialog aria-label="操作画面の拡大表示">
+        <form method="dialog"><button>閉じる ×</button></form>
+        <div class="enlarged"></div>
+        <p></p>
+      </dialog>
     </section>
   </main>
 
